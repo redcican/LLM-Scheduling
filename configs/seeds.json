@@ -1,0 +1,11 @@
+{
+  "optimization_seeds":  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  "overlay_seeds":        [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "stochastic_seeds":     [201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230],
+  "_notes": {
+    "optimization_seeds":  "Used by every algorithm for the 30 replications per instance reported in tab:results_bsi and tab:results_bsii.",
+    "overlay_seeds":       "K=10 worker-overlay realizations per MK instance for sec:overlay_robustness.",
+    "stochastic_seeds":    "30 replications per regime under processing-time variability and breakdowns for sec:stochastic_robustness.",
+    "llm_inference_seed":  "Equal to the optimization seed at T=0.3; unused at T=0."
+  }
+}

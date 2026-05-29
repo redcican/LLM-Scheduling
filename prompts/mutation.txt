@@ -1,0 +1,18 @@
+Instance: n=<jobs> jobs, m=<machines> machines, w=<workers> workers; <num_operations> operations.
+Eligible sets: <eligibility>
+
+Parent, objectives (f_1, f_2, f_3) = <parent_objectives>.
+Assignment list: <parent_assignment>
+Sequence list:   <parent_sequence>
+
+Identify the worst-performing objective among (f_1, f_2, f_3) and propose one
+targeted modification that improves it:
+  - either a single operation reassignment (machine or worker change), or
+  - a single per-machine swap of two adjacent operations in the sequence.
+
+Return the modified solution as a single JSON object exactly matching this
+schema:
+{
+  "assignment": [[j, i, k, l], ...],
+  "sequence":   {"<machine_id>": [op_idx, ...]}
+}

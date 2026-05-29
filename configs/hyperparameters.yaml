@@ -1,0 +1,20 @@
+# NSGA-III hyperparameters, tuned on BS-I Medium under the screen reported in
+# Table tab:tuning of the manuscript.
+algorithm:
+  population_size:      100
+  max_generations:      500
+  llm_probability:      0.5      # p_llm
+  mutation_probability: 0.1      # p_mut
+  sbx_index:            20       # eta_c
+  poly_mutation_index:  20       # eta_m
+
+reference_points:
+  small_medium_instances: 66     # BS-I small/medium, BS-II MK01-MK06
+  large_instances:        105    # BS-I large, BS-II MK07-MK10
+
+statistical_tests:
+  primary:   wilcoxon-rank-sum
+  correction: holm-bonferroni
+  alpha:      0.05
+  effect_size: cliffs_delta
+  omnibus:    friedman_with_nemenyi_post_hoc

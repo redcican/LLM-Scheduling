@@ -1,0 +1,18 @@
+# LLM decoding configuration — Table A.2 of the manuscript appendix.
+model:
+  family: Qwen3.5
+  variants: [9B, 27B]
+  quantization: nf4-4bit
+  mode: non-thinking          # suppresses internal reasoning block
+
+decoding:
+  temperature: [0.0, 0.3]      # the two settings compared in the paper
+  top_p:
+    "0.0": 1.0
+    "0.3": 0.9
+  max_output_tokens: 4096
+  repetition_penalty: 1.05
+
+batching:
+  crossover_pairs_per_call: 10
+  mutation_parents_per_call: 20

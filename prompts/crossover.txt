@@ -1,0 +1,21 @@
+Instance: n=<jobs> jobs, m=<machines> machines, w=<workers> workers; <num_operations> operations.
+Eligible sets: <eligibility>      # per-operation (M_{j,i}, W_{j,i}) list
+
+Parent 1, objectives (f_1, f_2, f_3) = <parent_1_objectives>.
+Assignment list: <parent_1_assignment>      # tuples (j, i, k*, l*, p*, phi) ordered by j, i
+Sequence list:   <parent_1_sequence>        # per-machine permutation of operation indices
+
+Parent 2, objectives (f_1, f_2, f_3) = <parent_2_objectives>.
+Assignment list: <parent_2_assignment>
+Sequence list:   <parent_2_sequence>
+
+Generate a child schedule. Identify which parent attains the better value on
+each objective, then build the child by inheriting the assignment from that
+parent on operations that contribute most to its dominant objective, and the
+sequence from the parent with the shorter makespan.
+
+Return a single JSON object exactly matching this schema:
+{
+  "assignment": [[j, i, k, l], ...],          // one entry per operation, ordered by (j, i)
+  "sequence":   {"<machine_id>": [op_idx, ...]}  // per-machine dispatch order
+}

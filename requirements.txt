@@ -1,0 +1,5 @@
+numpy>=1.26
+matplotlib>=3.10
+pyyaml>=6.0
+# Optional: scienceplots styling (the plot scripts fall back gracefully if absent)
+# scienceplots>=2.1
